@@ -7,19 +7,18 @@
   <meta name="description" content="Gowtham is a web developer who started as a video editor and motion designer. He builds Premiere Pro plugins, Chrome extensions, AI video pipelines and Roblox games with TypeScript, React, Node.js, Python and C++.">
   <meta name="author" content="Gowtham">
   <meta name="theme-color" content="#0a0a0a">
-  <!-- PLACEHOLDER: replace https://YOUR-DOMAIN.com everywhere (5 spots in this file + robots.txt + sitemap.xml) -->
-  <link rel="canonical" href="https://YOUR-DOMAIN.com/">
+  <link rel="canonical" href="https://gowthamgfx.works/dev">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gowtham · Web Developer">
   <meta property="og:description" content="I build tools for creators: a paid Premiere Pro plugin, a Chrome extension, an AI editing pipeline and Roblox games.">
-  <meta property="og:url" content="https://YOUR-DOMAIN.com/">
-  <meta property="og:image" content="https://YOUR-DOMAIN.com/assets/og.png">
+  <meta property="og:url" content="https://gowthamgfx.works/dev">
+  <meta property="og:image" content="https://gowthamgfx.works/dev/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gowtham · Web Developer">
   <meta name="twitter:description" content="I build tools for creators: plugins, extensions, AI pipelines and games.">
-  <meta name="twitter:image" content="https://YOUR-DOMAIN.com/assets/og.png">
+  <meta name="twitter:image" content="https://gowthamgfx.works/dev/assets/og.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/avatar.webp">
@@ -30,8 +29,8 @@
     "@type": "Person",
     "name": "Gowtham",
     "jobTitle": "Web Developer",
-    "url": "https://YOUR-DOMAIN.com/",
-    "image": "https://YOUR-DOMAIN.com/assets/avatar.webp",
+    "url": "https://gowthamgfx.works/dev",
+    "image": "https://gowthamgfx.works/dev/assets/avatar.webp",
     "sameAs": ["https://gowthamgfx.works"],
     "knowsAbout": ["TypeScript", "React", "Node.js", "Python", "C++", "Chrome extensions", "Adobe Premiere Pro plugins", "Cloudflare Workers", "Roblox Luau"]
   }
@@ -46,6 +45,9 @@
         <img src="assets/avatar.webp" alt="" width="36" height="36">
         <span>GowthamGFX<span class="brand__dev">/dev</span></span>
       </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
       <nav aria-label="Main">
         <ul class="nav__links" id="nav-links">
           <li><a href="#projects">Projects</a></li>
@@ -56,9 +58,6 @@
         </ul>
       </nav>
       <a class="btn btn--blue nav__cta" href="#contact">Contact Me</a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
     </div>
   </header>
 
@@ -66,7 +65,6 @@
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__word" aria-hidden="true">DEVELOPER</div>
-      <div class="hero__glow" aria-hidden="true"></div>
       <div class="hero__inner">
         <p class="eyebrow">Web Developer · Editor turned engineer</p>
         <h1 id="hero-title" aria-label="Building tools for creators">
@@ -82,7 +80,7 @@
       </div>
 
       <div class="code" aria-hidden="true">
-        <div class="code__bar"><i></i><i></i><i></i><span>gowtham.ts</span></div>
+        <div class="code__bar"><span>gowtham.ts</span></div>
 <pre><code><span class="k">const</span> <span class="v">gowtham</span> = {
   role: <span class="s">"Web developer"</span>,
   ships: [<span class="s">"BeamCut"</span>, <span class="s">"DriveDrop"</span>, <span class="s">"AI edit pipeline"</span>, <span class="s">"Roblox games"</span>],
@@ -95,19 +93,18 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
         <span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>Python</span><span>C++</span><span>Cloudflare Workers</span><span>Chrome Extensions</span><span>Remotion</span><span>FastAPI</span><span>Prisma</span><span>Luau</span><span>MCP</span>
-        <span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>Python</span><span>C++</span><span>Cloudflare Workers</span><span>Chrome Extensions</span><span>Remotion</span><span>FastAPI</span><span>Prisma</span><span>Luau</span><span>MCP</span>
       </div>
     </div>
 
     <!-- PROJECTS -->
     <section class="section" id="projects" aria-labelledby="projects-title">
-      <header class="section__head reveal">
+      <header class="section__head">
         <h2 id="projects-title">Things I've Built</h2>
         <p>Real products and tools, each one started from a problem I hit in my own editing work.</p>
       </header>
 
       <!-- BeamCut -->
-      <article class="case reveal" id="beamcut">
+      <article class="case" id="beamcut">
         <div class="case__media">
           <img src="assets/beamcut.webp" alt="BeamCut store cover: a phone showing the live Premiere Pro timeline next to the BeamCut panel with a QR code" width="1280" height="720" loading="lazy">
           <span class="pill pill--live">Live · sold on Payhip</span>
@@ -116,6 +113,8 @@
           <p class="case__kicker">Premiere Pro plugin · Paid product</p>
           <h3>BeamCut</h3>
           <p class="case__lead">See your Premiere Pro timeline live on your phone. Scan a QR code and the edit plays on the screen it will actually be watched on, with Reels safe-zone overlays and remote play, pause and notes.</p>
+        </div>
+        <div class="case__details">
           <div class="case__cols">
             <div>
               <h4>The problem</h4>
@@ -141,7 +140,7 @@
       </article>
 
       <!-- DriveDrop -->
-      <article class="case case--flip reveal" id="drivedrop">
+      <article class="case case--flip" id="drivedrop">
         <div class="case__media">
           <img src="assets/drivedrop.webp" alt="DriveDrop popup listing every file in a scanned Google Drive folder with checkboxes and a download button" width="1280" height="800" loading="lazy">
           <span class="pill">Pre-launch</span>
@@ -150,6 +149,8 @@
           <p class="case__kicker">Chrome extension · Licensing backend</p>
           <h3>DriveDrop</h3>
           <p class="case__lead">A Chrome extension that downloads whole Google Drive folders, subfolders included, file by file instead of one giant ZIP.</p>
+        </div>
+        <div class="case__details">
           <div class="case__cols">
             <div>
               <h4>The problem</h4>
@@ -176,7 +177,7 @@
       </article>
 
       <!-- AI pipeline -->
-      <article class="case reveal" id="pipeline">
+      <article class="case" id="pipeline">
         <div class="case__media case__media--diagram">
           <ol class="flow" aria-label="Pipeline steps">
             <li><b>Speech</b><span>Tamil speech-to-text with word timings, on device</span></li>
@@ -192,6 +193,8 @@
           <p class="case__kicker">Automation · AI agents</p>
           <h3>AI Editing Pipeline</h3>
           <p class="case__lead">My own system for turning raw talking-head footage into a first draft in Premiere Pro, with captions, graphics and quality checks. I use it on paid client reels.</p>
+        </div>
+        <div class="case__details">
           <div class="case__cols">
             <div>
               <h4>The problem</h4>
@@ -214,7 +217,7 @@
       </article>
 
       <!-- Pongal -->
-      <article class="case case--flip reveal" id="pongal">
+      <article class="case case--flip" id="pongal">
         <div class="case__media case__media--stack">
           <img src="assets/pongal-room.webp" alt="Eat 1 Million Pongal: the second floor of the house, a giant pile of sakkarai pongal beside Dr. Mama's Clinic, kolams and marigold garlands, with the progress HUD" width="1081" height="653" loading="lazy">
           <img class="case__media-2" src="assets/pongal-closeup.webp" alt="Close-up of the pongal pile: textured sweet pongal with cashews and raisins" width="1081" height="653" loading="lazy">
@@ -224,6 +227,8 @@
           <p class="case__kicker">Roblox game · Luau</p>
           <h3>Eat 1 Million Pongal</h3>
           <p class="case__lead">A Tamil-themed Roblox game: eat through a giant pile of sakkarai pongal across a three-storey house, then sell your blood sugar at Dr. Mama's Clinic to buy bigger tools.</p>
+        </div>
+        <div class="case__details">
           <div class="case__cols">
             <div>
               <h4>The challenge</h4>
@@ -245,21 +250,21 @@
         </div>
       </article>
 
-      <h3 class="more__title reveal" id="more">More projects</h3>
+      <h3 class="more__title" id="more">More projects</h3>
       <div class="more">
-        <article class="mini reveal">
+        <article class="mini">
           <p class="case__kicker">Roblox · Co-op horror</p>
           <h4>Flat 404</h4>
           <p>A 1–4 player horror game set in a Chennai apartment during a power cut, inspired by the mood of Tamil horror films. Original story, ghost AI, Night 1 playable.</p>
           <ul class="chips chips--sm"><li>Luau</li><li>Rojo</li><li>Python build tools</li></ul>
         </article>
-        <article class="mini reveal">
+        <article class="mini">
           <p class="case__kicker">Full-stack web app · Academic project</p>
           <h4>SpendWise</h4>
           <p>Expense tracker with JWT sessions, budgets that send alerts at 80% and 100%, and monthly charts. Money stored as exact decimals in a normalised MySQL schema.</p>
           <ul class="chips chips--sm"><li>Next.js 14</li><li>TypeScript</li><li>Prisma</li><li>MySQL</li><li>Tailwind</li><li>Recharts</li></ul>
         </article>
-        <article class="mini reveal">
+        <article class="mini">
           <p class="case__kicker">Python · Web dashboard</p>
           <h4>ClientHunter</h4>
           <p>A FastAPI dashboard that finds creators who need an editor, reviews their videos' hooks and pacing with Gemini, and drafts a tailored pitch for me to send.</p>
@@ -270,32 +275,32 @@
 
     <!-- SKILLS -->
     <section class="section section--alt" id="skills" aria-labelledby="skills-title">
-      <header class="section__head reveal">
+      <header class="section__head">
         <h2 id="skills-title">What I Work With</h2>
         <p>Everything here is used in at least one project above.</p>
       </header>
       <div class="skills">
-        <div class="skill reveal">
+        <div class="skill">
           <h3>Languages</h3>
           <ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>C++</li><li>SQL</li><li>Luau</li><li>HTML &amp; CSS</li></ul>
         </div>
-        <div class="skill reveal">
+        <div class="skill">
           <h3>Frontend</h3>
           <ul class="chips"><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind CSS</li><li>Recharts</li><li>Remotion</li><li>Responsive UI</li></ul>
         </div>
-        <div class="skill reveal">
+        <div class="skill">
           <h3>Backend &amp; data</h3>
           <ul class="chips"><li>Node.js</li><li>Cloudflare Workers + D1</li><li>FastAPI</li><li>Prisma</li><li>MySQL</li><li>WebSockets</li><li>REST APIs &amp; webhooks</li></ul>
         </div>
-        <div class="skill reveal">
+        <div class="skill">
           <h3>Platforms</h3>
           <ul class="chips"><li>Chrome extensions (MV3)</li><li>Adobe plugins (C++ SDK, CEP)</li><li>Google Drive API</li><li>OAuth</li><li>Vercel</li><li>Roblox</li></ul>
         </div>
-        <div class="skill reveal">
+        <div class="skill">
           <h3>Tools &amp; testing</h3>
           <ul class="chips"><li>Git</li><li>Vitest</li><li>ffmpeg</li><li>Rojo</li><li>Payments &amp; licensing</li></ul>
         </div>
-        <div class="skill skill--edge reveal">
+        <div class="skill skill--edge">
           <h3>AI &amp; design</h3>
           <ul class="chips"><li>Claude Code</li><li>Codex</li><li>Gemini</li><li>MCP servers</li><li>Premiere Pro</li><li>After Effects</li><li>Motion design</li></ul>
         </div>
@@ -305,10 +310,10 @@
     <!-- ABOUT -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="about">
-        <div class="about__pic reveal">
+        <div class="about__pic">
           <img src="assets/avatar.webp" alt="Illustrated portrait of Gowtham" width="640" height="640" loading="lazy">
         </div>
-        <div class="about__text reveal">
+        <div class="about__text">
           <h2 id="about-title">From the timeline <span class="blue">to the codebase</span></h2>
           <p>I started as a video editor and graphic designer, cutting Reels and motion graphics for clients. The work kept running into the same walls: no way to check an edit on a phone, Drive folders that wouldn't download, hours lost on rough cuts. So I started building the fixes.</p>
           <p>That background shapes how I code. I think about the person using the thing first, I care how an interface moves and feels, and I'm used to client feedback and hard deadlines.</p>
@@ -325,11 +330,11 @@
 
     <!-- CONTACT -->
     <section class="section section--alt contact" id="contact" aria-labelledby="contact-title">
-      <header class="section__head reveal">
+      <header class="section__head">
         <h2 id="contact-title">Let's Build Something</h2>
         <p>Hiring for a web developer role, or have a tool you need built? I'd like to hear about it.</p>
       </header>
-      <div class="contact__card reveal">
+      <div class="contact__card">
         <!-- PLACEHOLDER: your email, GitHub, LinkedIn and résumé (put resume.pdf in this folder) -->
         <a class="btn btn--blue btn--lg" href="mailto:YOUR_EMAIL@example.com">Email me</a>
         <div class="contact__links">

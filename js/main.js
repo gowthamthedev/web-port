@@ -1,7 +1,6 @@
-// Small, dependency-free interactions: nav state, mobile menu, word rotator, scroll reveal.
+// Small, dependency-free interactions: nav state, mobile menu, word rotator.
 (function () {
-  document.documentElement.classList.add('js');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Footer year
   var y = document.getElementById('year');
@@ -24,62 +23,45 @@
   document.querySelectorAll('.nav__links a').forEach(function (a) {
     a.addEventListener('click', function () { setMenu(false); });
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-
-  // Hero word rotator: letters rise in one by one, like the video portfolio's hero
-  var rot = document.querySelector('.rotator');
-  if (rot && !reduce && rot.animate) {
-    var words = rot.dataset.words.split(',');
-    var i = 0;
-    function show(word, out) {
-      rot.textContent = '';
-      var chars = word.split('').map(function (c) {
-        var s = document.createElement('span');
-        s.className = 'ch';
-        s.textContent = c;
-        rot.appendChild(s);
-        return s;
-      });
-      chars.forEach(function (s, k) {
-        s.animate(
-          [{ transform: 'translateY(0.5em)', opacity: 0, filter: 'blur(6px)' },
-           { transform: 'none', opacity: 1, filter: 'blur(0)' }],
-          { duration: 620, delay: k * 38, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' }
-        );
-      });
-      // Safety net: if the browser paused animations (hidden tab), land on the visible word anyway
-      setTimeout(function () {
-        chars.forEach(function (s) { s.getAnimations().forEach(function (a) { a.finish(); }); });
-      }, 1100);
-      return chars;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      setMenu(false);
+      toggle.focus();
     }
-    var current = show(words[0]);
-    setInterval(function () {
-      if (document.hidden) return;
-      var leaving = current;
-      leaving.forEach(function (s, k) {
-        s.animate(
-          [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-0.4em)', opacity: 0 }],
-          { duration: 300, delay: k * 18, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' }
-        );
-      });
-      setTimeout(function () {
-        i = (i + 1) % words.length;
-        current = show(words[i]);
-      }, 300 + leaving.length * 18);
-    }, 2800);
+  });
+  nav.addEventListener('focusout', function (e) {
+    if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false);
+  });
+
+  // Keep the headline stable when motion is disabled or the hero is off screen.
+  var rot = document.querySelector('.rotator');
+  if (!rot || !rot.animate) return;
+  var words = rot.dataset.words.split(',');
+  var index = 0;
+  var timer;
+
+  function advance() {
+    if (document.hidden || rot.getBoundingClientRect().bottom < 0) return;
+    index = (index + 1) % words.length;
+    rot.textContent = '';
+    words[index].split('').forEach(function (letter, i) {
+      var span = document.createElement('span');
+      span.className = 'ch';
+      span.textContent = letter;
+      rot.appendChild(span);
+      span.animate([
+        { transform: 'translateY(.22em)', opacity: 0 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 320, delay: i * 24, easing: 'ease-out', fill: 'backwards' });
+    });
   }
 
-  // Reveal sections as they scroll into view
-  var items = document.querySelectorAll('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach(function (el) { el.classList.add('is-in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
+  function syncMotion() {
+    clearInterval(timer);
+    index = 0;
+    rot.textContent = words[0];
+    if (!reduce.matches) timer = setInterval(advance, 4000);
   }
+  syncMotion();
+  reduce.addEventListener('change', syncMotion);
 })();
