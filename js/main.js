@@ -47,10 +47,15 @@
           { duration: 620, delay: k * 38, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' }
         );
       });
+      // Safety net: if the browser paused animations (hidden tab), land on the visible word anyway
+      setTimeout(function () {
+        chars.forEach(function (s) { s.getAnimations().forEach(function (a) { a.finish(); }); });
+      }, 1100);
       return chars;
     }
     var current = show(words[0]);
     setInterval(function () {
+      if (document.hidden) return;
       var leaving = current;
       leaving.forEach(function (s, k) {
         s.animate(
