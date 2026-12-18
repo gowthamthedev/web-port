@@ -210,12 +210,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* more projects */
 .more__title { font-size: 24px; font-weight: 700; margin: 72px auto 32px; text-align: center; }
-.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.more { display: flex; flex-wrap: wrap; gap: 20px; }
 .mini {
+  flex: 1 1 calc((100% - 40px) / 3);
   padding: 28px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
   display: flex; flex-direction: column; gap: 12px;
 }
 .mini .case__kicker { margin: 0; }
+.mini .link { align-self: flex-start; font-size: 14px; }
 .mini h4 { font-size: 24px; }
 .mini p:not(.case__kicker) { font-size: 15px; color: var(--muted); flex: 1; }
 
@@ -264,7 +266,8 @@ ul { margin: 0; padding: 0; list-style: none; }
     grid-template-areas: "media" "body" "details";
     gap: 28px; padding: 20px;
   }
-  .more, .skills { grid-template-columns: repeat(2, 1fr); }
+  .mini { flex-basis: calc((100% - 20px) / 2); }
+  .skills { grid-template-columns: repeat(2, 1fr); }
   .about { grid-template-columns: 1fr; gap: 40px; }
   .about__pic { max-width: 380px; }
 }
@@ -303,7 +306,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .flow b { font-size: 14px; }
   .flow span { font-size: 11.5px; }
   .eyebrow { font-size: 13px; }
-  .more, .skills { grid-template-columns: 1fr; }
+  .mini { flex-basis: 100%; }
+  .skills { grid-template-columns: 1fr; }
   .contact__links { gap: 4px 22px; }
   .skills { gap: 0; }
   .about__pic { margin: auto; }
